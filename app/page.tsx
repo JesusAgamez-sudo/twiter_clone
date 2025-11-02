@@ -1,11 +1,18 @@
+import React from "react";
 import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
 import { cookies } from "next/headers";
 
-export default function Home() {
+export default async function Home() {
+  const supabase = createServerComponentClient({ cookies })
+  const { data: post } = await supabase.from("posts").select()
+
   return (
-    <main>
-      <h1>Home</h1>
-      <p>This is the home page</p>
+    <main className="flex min-h-screen flex-col items-center justify-between p-24">
+      Hola twiter
+      <pre>{JSON.stringify(post, null, 2)
+        }
+        </pre>
+
     </main>
-  );
+  )
 }
